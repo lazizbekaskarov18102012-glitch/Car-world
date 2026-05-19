@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarWorld — Premium Avtomobillar Galereyasi</title>
+  <meta name="description" content="CarWorld — dunyoning eng nufuzli premium va lyuks avtomobillarini taqdim etuvchi zamonaviy salon." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23c9a24a'/%3E%3Ctext x='50' y='65' text-anchor='middle' font-family='Georgia' font-size='52' font-weight='bold' fill='%23111'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="">
+
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --bg-soft: #111114;
+      --bg-elev: #16161a;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-strong: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3efe6;
+      --text-soft: #a8a39a;
+      --muted: #6b6760;
+      --gold: #c9a24a;
+      --gold-soft: #d9b76a;
+      --gold-deep: #8a6d2e;
+      --danger: #e05656;
+      --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f4ee;
+      --bg-soft: #ffffff;
+      --bg-elev: #ffffff;
+      --surface: rgba(0, 0, 0, 0.03);
+      --surface-strong: rgba(0, 0, 0, 0.06);
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #1a1a1c;
+      --text-soft: #5b5751;
+      --muted: #8a857d;
+      --gold: #b48a2c;
+      --gold-soft: #c9a24a;
+      --gold-deep: #6e521a;
+      --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ---------- RESET ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 7rem 0; position: relative; }
+    @media (max-width: 768px) { section { padding: 5rem 0; } .container { padding: 0 1.25rem; } }
+
+    /* ---------- NAVIGATION (Sticky) ---------- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.4rem 0;
+      transition: all 0.35s ease;
+      background: transparent;
+    }
+    .nav.scrolled {
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      letter-spacing: 0.02em;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      display: grid; place-items: center;
+      color: #111; font-size: 1.1rem; font-weight: 900;
+      box-shadow: 0 4px 12px rgba(201, 162, 74, 0.3);
+    }
+    .logo-text span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+    .nav-link {
+      font-size: 0.92rem; font-weight: 500;
+      color: var(--text-soft);
+      position: relative;
+      transition: color 0.2s ease;
+      padding: 0.4rem 0;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link.active::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--gold); border-radius: 2px;
+    }
+
+    .nav-actions { display: flex; gap: 1rem; align-items: center; }
+    .theme-toggle {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center;
+      transition: all 0.25s ease;
+    }
+    .theme-toggle:hover { background: var(--surface-strong); transform: rotate(15deg); }
+    .theme-toggle svg { width: 18px; height: 18px; color: var(--gold); }
+    .theme-toggle .icon-sun { display: none; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+    .menu-toggle { display: none; width: 42px; height: 42px; }
+    .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px auto; transition: all 0.3s; border-radius: 2px; }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 70px; left: 0; right: 0;
+        background: var(--bg-soft); border-bottom: 1px solid var(--border);
+        flex-direction: column; gap: 0; padding: 1rem 0;
+        transform: translateY(-150%); opacity: 0;
+        transition: all 0.3s ease;
+      }
+      .nav-links.open { transform: translateY(0); opacity: 1; }
+      .nav-link { padding: 1rem 2rem; width: 100%; text-align: center; }
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.95rem 1.8rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em;
+      transition: all 0.25s ease;
+      cursor: pointer; border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #111;
+      box-shadow: 0 8px 24px rgba(201, 162, 74, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201, 162, 74, 0.4); }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-strong); border-color: var(--gold); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--gold); }
+    .btn-outline:hover { background: var(--gold); color: #111; }
+
+    /* ---------- HERO + SLIDER ---------- */
+    .hero {
+      min-height: 100vh; padding: 0;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .slider {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transition: opacity 1.2s ease, transform 8s ease;
+      transform: scale(1.05);
+    }
+    .slide.active { opacity: 1; transform: scale(1); }
+    .slide::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,12, 0.55) 0%, rgba(10,10,12, 0.85) 60%, var(--bg) 100%);
+    }
+    [data-theme="light"] .slide::before {
+      background: linear-gradient(180deg, rgba(247, 244, 238, 0.4) 0%, rgba(247, 244, 238, 0.85) 60%, var(--bg) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 780px;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.6rem, 6vw, 5.5rem);
+      margin-bottom: 1.5rem;
+    }
+    .hero-content h1 span { color: var(--gold); font-style: italic; }
+    .hero-content p {
+      font-size: clamp(1rem, 1.3vw, 1.2rem);
+      color: var(--text-soft); max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .slider-dots {
+      position: absolute; bottom: 4rem; right: 2rem; z-index: 3;
+      display: flex; gap: 0.6rem;
+    }
+    .slider-dot {
+      width: 32px; height: 3px; background: rgba(255,255,255, 0.25); border-radius: 2px;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .slider-dot.active { background: var(--gold); width: 48px; }
+
+    .hero-stats {
+      position: absolute; bottom: 3rem; left: 0; right: 0; z-index: 2;
+      display: flex; justify-content: center; gap: 4rem;
+    }
+    .hero-stats .stat {
+      text-align: center;
+    }
+    .hero-stats .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--gold); font-weight: 700;
+    }
+    .hero-stats .stat-label {
+      font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft);
+    }
+    @media (max-width: 768px) {
+      .hero-stats { display: none; }
+      .slider-dots { bottom: 2rem; right: 1.25rem; }
+    }
+
+    /* ---------- SECTION HEADER ---------- */
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 4rem; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: 1rem; }
+    .section-head p { color: var(--text-soft); font-size: 1.05rem; }
+
+    /* ---------- ABOUT ---------- */
+    .about { background: var(--bg-soft); }
+    .about-grid {
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+    .about-img {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      aspect-ratio: 4 / 5; box-shadow: var(--shadow-lg);
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .about-img:hover img { transform: scale(1.05); }
+    .about-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(45deg, transparent 50%, rgba(201, 162, 74, 0.15) 100%);
+    }
+    .about-content h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 1.5rem; }
+    .about-content > p { color: var(--text-soft); margin-bottom: 1.2rem; font-size: 1.02rem; }
+
+    .achievements {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .achievement {
+      padding: 1.5rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); transition: all 0.3s;
+    }
+    .achievement:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .achievement .num {
+      font-family: 'Playfair Display', serif; font-size: 2.4rem;
+      color: var(--gold); font-weight: 700; line-height: 1;
+    }
+    .achievement .label { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.4rem; }
+
+    .timeline { margin-top: 3rem; }
+    .timeline-item {
+      display: flex; gap: 1.5rem; padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-year {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      color: var(--gold); font-weight: 700; min-width: 80px;
+    }
+    .timeline-text { color: var(--text-soft); }
+    .timeline-text strong { color: var(--text); display: block; margin-bottom: 0.2rem; }
+
+    /* ---------- CARS ---------- */
+    .cars-controls {
+      display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;
+      margin-bottom: 3rem; padding: 1.5rem; background: var(--surface);
+      border-radius: var(--radius); border: 1px solid var(--border);
+    }
+    .filter-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.55rem 1.2rem; border-radius: 999px;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-soft); font-size: 0.85rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--gold); }
+    .filter-btn.active {
+      background: var(--gold); color: #111; border-color: var(--gold);
+    }
+    .search-wrap {
+      position: relative; min-width: 240px; flex: 1; max-width: 320px;
+    }
+    .search-wrap svg {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--muted);
+    }
+    .search-input {
+      width: 100%; padding: 0.7rem 1rem 0.7rem 2.6rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+      color: var(--text); font-size: 0.9rem; font-family: inherit;
+      transition: border 0.2s;
+    }
+    .search-input:focus { outline: none; border-color: var(--gold); }
+
+    .cars-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    @media (max-width: 480px) {
+      .cars-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    .car-card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+      display: flex; flex-direction: column;
+    }
+    .car-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+    .car-img {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      background: var(--bg-soft);
+    }
+    .car-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .car-card:hover .car-img img { transform: scale(1.08); }
+    .car-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      padding: 0.3rem 0.8rem; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px);
+      color: var(--gold); font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; border-radius: 999px;
+      border: 1px solid rgba(201, 162, 74, 0.4);
+    }
+    .car-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .car-body h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .car-meta { color: var(--text-soft); font-size: 0.88rem; margin-bottom: 1rem; }
+    .car-specs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+      padding: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-bottom: 1.2rem;
+    }
+    .car-spec { text-align: center; }
+    .car-spec .v { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+    .car-spec .l { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+    .car-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .car-price {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      color: var(--gold); font-weight: 700;
+    }
+    .car-buy {
+      padding: 0.65rem 1.2rem; border-radius: 999px;
+      background: var(--gold); color: #111; font-weight: 600; font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .car-buy:hover { background: var(--gold-soft); transform: translateX(3px); }
+
+    .empty-state {
+      grid-column: 1 / -1; padding: 4rem; text-align: center;
+      color: var(--text-soft);
+    }
+
+    /* ---------- SERVICES ---------- */
+    .services { background: var(--bg-soft); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      padding: 2.5rem 2rem; border-radius: var(--radius);
+      background: var(--bg-elev); border: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201, 162, 74, 0.12) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 60px; height: 60px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      display: grid; place-items: center;
+      color: #111; margin-bottom: 1.5rem;
+      box-shadow: 0 8px 20px rgba(201, 162, 74, 0.25);
+      transition: transform 0.4s ease;
+      position: relative; z-index: 1;
+    }
+    .service-card:hover .service-icon { transform: rotate(-8deg) scale(1.05); }
+    .service-icon svg { width: 28px; height: 28px; }
+    .service-card h3 { font-size: 1.4rem; margin-bottom: 0.8rem; position: relative; z-index: 1; }
+    .service-card p { color: var(--text-soft); position: relative; z-index: 1; }
+    .service-card .arrow {
+      margin-top: 1.5rem; color: var(--gold); font-weight: 600;
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.9rem; position: relative; z-index: 1;
+      transition: gap 0.3s;
+    }
+    .service-card:hover .arrow { gap: 1rem; }
+
+    /* ---------- CONNECT ---------- */
+    .connect-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    }
+    @media (max-width: 900px) { .connect-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .contact-info h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+    .contact-info > p { color: var(--text-soft); margin-bottom: 2rem; }
+    .contact-list { list-style: none; margin-bottom: 2.5rem; }
+    .contact-list li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-list .ico {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-list .ico svg { width: 18px; height: 18px; }
+    .contact-list strong { display: block; color: var(--text); margin-bottom: 0.2rem; }
+    .contact-list span { color: var(--text-soft); font-size: 0.92rem; }
+
+    .socials { display: flex; gap: 0.8rem; }
+    .social-link {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--text-soft);
+      transition: all 0.25s ease;
+    }
+    .social-link:hover {
+      background: var(--gold); color: #111; border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .social-link svg { width: 18px; height: 18px; }
+
+    /* Form */
+    .contact-form {
+      padding: 2.5rem; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .form-field { margin-bottom: 1.2rem; position: relative; }
+    .form-field label {
+      display: block; font-size: 0.82rem; font-weight: 500;
+      margin-bottom: 0.5rem; color: var(--text-soft);
+      letter-spacing: 0.05em;
+    }
+    .form-field input, .form-field textarea, .form-field select {
+      width: 100%; padding: 0.85rem 1rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text); font-family: inherit; font-size: 0.95rem;
+      transition: border 0.2s, background 0.2s;
+    }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+      outline: none; border-color: var(--gold);
+    }
+    .form-field textarea { resize: vertical; min-height: 120px; }
+    .form-field.invalid input, .form-field.invalid textarea, .form-field.invalid select {
+      border-color: var(--danger);
+    }
+    .form-field .err {
+      display: none; color: var(--danger); font-size: 0.8rem; margin-top: 0.4rem;
+    }
+    .form-field.invalid .err { display: block; }
+    .form-field.valid input:not(:placeholder-shown), .form-field.valid textarea:not(:placeholder-shown) {
+      border-color: rgba(201, 162, 74, 0.5);
+    }
+    .form-submit { width: 100%; justify-content: center; padding: 1.05rem 1.8rem; }
+
+    .form-success {
+      display: none; padding: 1rem; background: rgba(201, 162, 74, 0.12);
+      border: 1px solid var(--gold); border-radius: 10px;
+      color: var(--gold); font-size: 0.92rem; margin-top: 1rem; text-align: center;
+    }
+    .form-success.show { display: block; animation: fadeIn 0.4s ease; }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      padding: 4rem 0 2rem;
+      background: var(--bg-soft); border-top: 1px solid var(--border);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    .footer-col h4 { font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; font-weight: 600; }
+    .footer-col p, .footer-col a { color: var(--text-soft); font-size: 0.92rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.7rem; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* ---------- SCROLL REVEAL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { transform: translateX(-40px); }
+    .reveal-right { transform: translateX(40px); }
+    .reveal-left.visible, .reveal-right.visible { transform: translateX(0); }
+
+    .stagger > * { transition-delay: calc(var(--i, 0) * 80ms); }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+    /* Decorative gold line */
+    .gold-line {
+      width: 60px; height: 2px; background: var(--gold);
+      margin: 0 auto 1.2rem;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* =========================================================
+       RESPONSIVE — TABLET & MOBILE REFINEMENTS
+       ========================================================= */
+    /* Tablet (≤900px) — softer paddings, full-width search, achievements stay 2col */
+    @media (max-width: 900px) {
+      .nav { padding: 0.85rem 0; }
+      .cars-controls { padding: 1.2rem; gap: 1rem; }
+      .search-wrap { max-width: 100%; min-width: 0; width: 100%; }
+      .filter-group { width: 100%; }
+      .contact-form { padding: 2rem; }
+    }
+
+    /* Small tablet / large phone (≤768px) */
+    @media (max-width: 768px) {
+      section { padding: 4rem 0; }
+      .hero { min-height: 90vh; }
+      .hero-content { padding-top: 3rem; }
+      .section-head { margin-bottom: 2.5rem; }
+      .achievements { gap: 1rem; }
+      .timeline-item { gap: 1rem; padding: 1rem 0; }
+      .timeline-year { min-width: 64px; font-size: 1.2rem; }
+      .car-card { border-radius: 16px; }
+      .service-card { padding: 2rem 1.5rem; }
+      .footer { padding: 3rem 0 1.5rem; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+
+    /* Phone (≤600px) — single-column lists, full-width buttons */
+    @media (max-width: 600px) {
+      .container { padding: 0 1rem; }
+      .hero-cta { flex-direction: column; width: 100%; }
+      .hero-cta .btn { width: 100%; justify-content: center; }
+      .achievements { grid-template-columns: 1fr; }
+      .car-foot { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+      .car-buy { text-align: center; justify-content: center; display: flex; }
+      .contact-form { padding: 1.5rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; text-align: left; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; }
+    }
+
+    /* Tiny phone (≤380px) — keep things readable on the smallest devices */
+    @media (max-width: 380px) {
+      .container { padding: 0 0.85rem; }
+      .logo-mark { width: 36px; height: 36px; font-size: 1.1rem; }
+      .logo-text { font-size: 1.1rem; }
+      .theme-toggle, .menu-toggle { width: 38px; height: 38px; }
+      .hero-content h1 { font-size: 2.2rem; line-height: 1.1; }
+      .hero-content p { font-size: 0.95rem; }
+      .filter-btn { padding: 0.45rem 0.95rem; font-size: 0.78rem; }
+      .car-body { padding: 1.2rem; }
+      .car-body h3 { font-size: 1.2rem; }
+      .car-price { font-size: 1.3rem; }
+      .car-spec .v { font-size: 0.85rem; }
+      .car-spec .l { font-size: 0.62rem; }
+      .service-card { padding: 1.75rem 1.25rem; }
+      .service-card h3 { font-size: 1.2rem; }
+      .contact-list .ico { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===========================================================
+       NAVIGATION
+       =========================================================== -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark">C</span>
+        <span class="logo-text">Car<span>World</span></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#cars" class="nav-link" data-section="cars">Cars</a>
+        <a href="#service" class="nav-link" data-section="service">Service</a>
+        <a href="#connect" class="nav-link" data-section="connect">Connect</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===========================================================
+       HOME — Hero with animated slider
+       =========================================================== -->
+  <section class="hero" id="home">
+    <div class="slider" id="slider">
+      <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=80')"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=2000&q=80')"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=2000&q=80')"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=2000&q=80')"></div>
+    </div>
+
+    <div class="container hero-content">
+      <span class="eyebrow">Premium Motors · Since 1998</span>
+      <h1>Yo'l hashamati <span>qayta ta'riflandi.</span></h1>
+      <p>CarWorld — bu mukammallikni izlovchi sayohat. Bizda har bir avtomobil — bu o'ziga xos badiiy asar. Eng nufuzli brendlar bir joyda, sizning didingiz uchun.</p>
+      <div class="hero-cta">
+        <a href="#cars" class="btn btn-primary">Kolleksiyani ko'rish
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#connect" class="btn btn-ghost">Test-drive band qilish</a>
+      </div>
+    </div>
+
+    <div class="slider-dots" id="sliderDots">
+      <div class="slider-dot active" data-i="0"></div>
+      <div class="slider-dot" data-i="1"></div>
+      <div class="slider-dot" data-i="2"></div>
+      <div class="slider-dot" data-i="3"></div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-target="27">0</div><div class="stat-label">Yillik tajriba</div></div>
+      <div class="stat"><div class="stat-num" data-target="1240">0</div><div class="stat-label">Sotilgan avtomobil</div></div>
+      <div class="stat"><div class="stat-num" data-target="48">0</div><div class="stat-label">Premium brendlar</div></div>
+      <div class="stat"><div class="stat-num" data-target="98">0</div><div class="stat-label">VIP mijozlar %</div></div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       ABOUT
+       =========================================================== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="gold-line"></div>
+        <span class="eyebrow">Biz haqimizda</span>
+        <h2>Hashamatga qarata uzoq sayohat</h2>
+        <p>Yigirma yetti yildan ortiq vaqt davomida CarWorld dunyoning eng nufuzli avtomobil brendlarini eng talabchan mijozlarga taqdim etib kelmoqda.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-img reveal reveal-left">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80" alt="CarWorld showroom" />
+        </div>
+
+        <div class="about-content reveal reveal-right">
+          <span class="eyebrow">Bizning hikoyamiz</span>
+          <h2>San'at darajasidagi muhandislik</h2>
+          <p>1998-yilda Toshkentda kichik bir salondan boshlangan yo'limiz, bugun O'zbekistondagi eng nufuzli premium avtomobil markaziga aylandi. Biz har bir mijoz bilan munosabatni shaxsiy san'at sifatida ko'ramiz.</p>
+          <p>Bizning jamoamiz — sertifikatlangan mutaxassislar, dizaynerlar va xizmat ko'rsatish ekspertlaridan iborat bo'lib, har bir avtomobilni eng yuqori darajada tayyorlaydi.</p>
+
+          <div class="achievements stagger">
+            <div class="achievement reveal" style="--i:1"><div class="num">27+</div><div class="label">Yillik tajriba</div></div>
+            <div class="achievement reveal" style="--i:2"><div class="num">1240+</div><div class="label">Baxtli mijozlar</div></div>
+            <div class="achievement reveal" style="--i:3"><div class="num">48</div><div class="label">Brendlar bilan hamkorlik</div></div>
+            <div class="achievement reveal" style="--i:4"><div class="num">15</div><div class="label">Xalqaro mukofotlar</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline reveal" style="margin-top: 5rem;">
+        <h3 style="text-align:center; font-size: 1.8rem; margin-bottom: 2rem;">Asosiy yutuqlarimiz</h3>
+        <div class="timeline-item"><div class="timeline-year">1998</div><div class="timeline-text"><strong>Tashkil topish</strong>Toshkent markazida kichik salon ochildi.</div></div>
+        <div class="timeline-item"><div class="timeline-year">2005</div><div class="timeline-text"><strong>Birinchi premium brend</strong>BMW va Mercedes-Benz bilan rasmiy hamkorlik boshlandi.</div></div>
+        <div class="timeline-item"><div class="timeline-year">2012</div><div class="timeline-text"><strong>Yangi flagman</strong>3000 m² maydonli flagman showroom ochildi.</div></div>
+        <div class="timeline-item"><div class="timeline-year">2018</div><div class="timeline-text"><strong>20 yillik yubiley</strong>1000-mijozimizga kalit topshirildi.</div></div>
+        <div class="timeline-item"><div class="timeline-year">2024</div><div class="timeline-text"><strong>Elektromobillar</strong>Tesla, Lucid va Porsche Taycan kolleksiyasi ochildi.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       CARS — Filterable grid (15+ vehicles)
+       =========================================================== -->
+  <section id="cars">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="gold-line"></div>
+        <span class="eyebrow">Bizning kolleksiya</span>
+        <h2>Premium Avtomobillar</h2>
+        <p>Har bir avtomobil — bu mukammallik standarti. Sizning didingizga mos modelni toping.</p>
+      </div>
+
+      <div class="cars-controls reveal">
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-filter="all">Hammasi</button>
+          <button class="filter-btn" data-filter="sedan">Sedan</button>
+          <button class="filter-btn" data-filter="suv">SUV</button>
+          <button class="filter-btn" data-filter="sport">Sport</button>
+          <button class="filter-btn" data-filter="electric">Elektr</button>
+          <button class="filter-btn" data-filter="luxury">Lyuks</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Brend yoki model qidirish..." />
+        </div>
+      </div>
+
+      <div class="cars-grid" id="carsGrid">
+        <!-- Cars are rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       SERVICE
+       =========================================================== -->
+  <section class="services" id="service">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="gold-line"></div>
+        <span class="eyebrow">Bizning xizmatlar</span>
+        <h2>Mukammallik to'liq tsikli</h2>
+        <p>Avtomobil tanlashdan to ekspluatatsiya davomida texnik xizmatgacha — biz har bir bosqichda yoningizdamiz.</p>
+      </div>
+
+      <div class="services-grid stagger">
+        <div class="service-card reveal" style="--i:1">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l4-4 5 5 5-5 4 4M3 9v8a2 2 0 002 2h14a2 2 0 002-2V9M3 9h18"/></svg></div>
+          <h3>VIP Sotuv</h3>
+          <p>Shaxsiy menejer, eksklyuziv ko'rgazma va o'zingizning xohishingizga moslashtirilgan moliyaviy yechimlar.</p>
+          <div class="arrow">Batafsil <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+
+        <div class="service-card reveal" style="--i:2">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+          <h3>Texnik Xizmat</h3>
+          <p>Brend sertifikatlangan ustaxonalar, original ehtiyot qismlar va 24/7 texnik yordam.</p>
+          <div class="arrow">Batafsil <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+
+        <div class="service-card reveal" style="--i:3">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <h3>Trade-in Dasturi</h3>
+          <p>Eski avtomobilingizni eng yuqori bozor narxida bahalaymiz va yangi modelga almashtirib beramiz.</p>
+          <div class="arrow">Batafsil <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+
+        <div class="service-card reveal" style="--i:4">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <h3>Sug'urta va Kafolat</h3>
+          <p>Eksklyuziv sug'urta paketlari va sotib olingan har bir avtomobil uchun kengaytirilgan kafolat.</p>
+          <div class="arrow">Batafsil <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+
+        <div class="service-card reveal" style="--i:5">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <h3>Detailing va Tuning</h3>
+          <p>Professional ceramic coating, qora plyonka, xromli detallar va shaxsiy interyer dizayni.</p>
+          <div class="arrow">Batafsil <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+
+        <div class="service-card reveal" style="--i:6">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Concierge Xizmat</h3>
+          <p>Avtomobilni uyingizgacha yetkazib berish, ro'yxatdan o'tkazish va barcha hujjatlar bilan to'liq yordam.</p>
+          <div class="arrow">Batafsil <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       CONNECT — Validated form + socials
+       =========================================================== -->
+  <section id="connect">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="gold-line"></div>
+        <span class="eyebrow">Aloqaga chiqish</span>
+        <h2>Sayohatingizni boshlang</h2>
+        <p>Savollaringiz bormi? Test-drive band qilmoqchimisiz? Biz bilan bog'laning — javob beramiz.</p>
+      </div>
+
+      <div class="connect-grid">
+        <div class="contact-info reveal reveal-left">
+          <h3>Bizga yozing</h3>
+          <p>Bizning premium konsultantlarimiz har bir savolingizga shaxsiy yondashuv bilan javob berishadi.</p>
+
+          <ul class="contact-list">
+            <li>
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><strong>Manzil</strong><span>Toshkent shahri, Amir Temur ko'chasi 107, Premium Plaza</span></div>
+            </li>
+            <li>
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+              <div><strong>Telefon</strong><span>+998 71 200 50 50  ·  +998 90 123 45 67</span></div>
+            </li>
+            <li>
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div><strong>Email</strong><span>info@carworld.uz  ·  vip@carworld.uz</span></div>
+            </li>
+            <li>
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div><strong>Ish vaqti</strong><span>Du–Shan: 09:00–20:00  ·  Yak: 10:00–18:00</span></div>
+            </li>
+          </ul>
+
+          <h4 style="font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;">Ijtimoiy tarmoqlar</h4>
+          <div class="socials">
+            <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+            <a href="#" class="social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a href="#" class="social-link" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43V8.83A8.16 8.16 0 0021.74 11V7.5a4.85 4.85 0 01-2.15-.81z"/></svg></a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal reveal-right" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-field" data-field="name">
+              <label for="name">Ism *</label>
+              <input type="text" id="name" name="name" placeholder="Aliyev Akmal" required />
+              <div class="err">Ism kamida 2 ta belgidan iborat bo'lishi kerak.</div>
+            </div>
+            <div class="form-field" data-field="phone">
+              <label for="phone">Telefon *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+998 90 123 45 67" required />
+              <div class="err">Iltimos, to'g'ri telefon raqam kiriting.</div>
+            </div>
+          </div>
+
+          <div class="form-field" data-field="email">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="siz@example.com" required />
+            <div class="err">Iltimos, to'g'ri email manzil kiriting.</div>
+          </div>
+
+          <div class="form-field" data-field="interest">
+            <label for="interest">Qiziqish bildirgan model</label>
+            <select id="interest" name="interest">
+              <option value="">Tanlang...</option>
+              <option>Sedan</option>
+              <option>SUV</option>
+              <option>Sport</option>
+              <option>Elektr</option>
+              <option>Lyuks</option>
+              <option>Test-drive</option>
+            </select>
+            <div class="err">Iltimos, model tanlang.</div>
+          </div>
+
+          <div class="form-field" data-field="message">
+            <label for="message">Xabar *</label>
+            <textarea id="message" name="message" placeholder="O'z so'rovingizni yozing..." required></textarea>
+            <div class="err">Xabar kamida 10 ta belgidan iborat bo'lishi kerak.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">
+            Xabar yuborish
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+
+          <div class="form-success" id="formSuccess">
+            ✓ Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog'lanamiz.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       FOOTER
+       =========================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 1.2rem;">
+            <span class="logo-mark">C</span>
+            <span class="logo-text">Car<span>World</span></span>
+          </div>
+          <p>Premium avtomobillar dunyosi — har bir mijoz uchun mukammal yechim. 1998-yildan beri sizning ishonchingizdamiz.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Menyu</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#cars">Cars</a></li>
+            <li><a href="#service">Service</a></li>
+            <li><a href="#connect">Connect</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Xizmatlar</h4>
+          <ul>
+            <li><a href="#service">VIP Sotuv</a></li>
+            <li><a href="#service">Texnik xizmat</a></li>
+            <li><a href="#service">Trade-in</a></li>
+            <li><a href="#service">Sug'urta</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aloqa</h4>
+          <ul>
+            <li>Toshkent, Amir Temur 107</li>
+            <li>+998 71 200 50 50</li>
+            <li>info@carworld.uz</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 CarWorld. Barcha huquqlar himoyalangan.</div>
+        <div>Designed with passion · Crafted in Tashkent</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================================================
+       SCRIPTS
+       =========================================================== -->
+  <script>
+    /* =========================================================
+       1. CAR DATA + RENDERING + FILTER + SEARCH
+       ========================================================= */
+    const cars = [
+      { id: 1,  brand: 'Mercedes-Benz', model: 'S-Class 580',     category: 'sedan',    badge: 'Yangi',     price: 145000, year: 2025, hp: '503 HP', speed: '250 km/h', img: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80' },
+      { id: 2,  brand: 'BMW',           model: 'M8 Competition',  category: 'sport',    badge: 'Top',       price: 178000, year: 2025, hp: '617 HP', speed: '305 km/h', img: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 3,  brand: 'Porsche',       model: 'Taycan Turbo S',  category: 'electric', badge: 'Elektr',    price: 195000, year: 2025, hp: '750 HP', speed: '260 km/h', img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80' },
+      { id: 4,  brand: 'Range Rover',   model: 'Autobiography',   category: 'suv',      badge: 'Lyuks',     price: 165000, year: 2025, hp: '523 HP', speed: '250 km/h', img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80' },
+      { id: 5,  brand: 'Lamborghini',   model: 'Huracán EVO',     category: 'sport',    badge: 'Eksklyuziv',price: 285000, year: 2024, hp: '631 HP', speed: '325 km/h', img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80' },
+      { id: 6,  brand: 'Tesla',         model: 'Model S Plaid',   category: 'electric', badge: 'Elektr',    price: 132000, year: 2025, hp: '1020 HP',speed: '320 km/h', img: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80' },
+      { id: 7,  brand: 'Audi',          model: 'RS e-tron GT',    category: 'electric', badge: 'Yangi',     price: 158000, year: 2025, hp: '637 HP', speed: '250 km/h', img: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=80' },
+      { id: 8,  brand: 'Bentley',       model: 'Continental GT',  category: 'luxury',   badge: 'Lyuks',     price: 245000, year: 2025, hp: '650 HP', speed: '335 km/h', img: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80' },
+      { id: 9,  brand: 'Ferrari',       model: 'Roma',            category: 'sport',    badge: 'Italyan',   price: 265000, year: 2024, hp: '612 HP', speed: '320 km/h', img: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=80' },
+      { id: 10, brand: 'Rolls-Royce',   model: 'Ghost',           category: 'luxury',   badge: 'Premium',   price: 395000, year: 2025, hp: '563 HP', speed: '250 km/h', img: 'https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=900&q=80' },
+      { id: 11, brand: 'BMW',           model: 'X7 M60i',         category: 'suv',      badge: 'Yangi',     price: 138000, year: 2025, hp: '523 HP', speed: '250 km/h', img: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80' },
+      { id: 12, brand: 'Mercedes-Benz', model: 'GLE 53 AMG',      category: 'suv',      badge: 'AMG',       price: 122000, year: 2025, hp: '429 HP', speed: '250 km/h', img: 'https://images.unsplash.com/photo-1606664922998-f180e8b1d59d?auto=format&fit=crop&w=900&q=80' },
+      { id: 13, brand: 'Aston Martin',  model: 'DB12',            category: 'sport',    badge: 'Britan',    price: 248000, year: 2025, hp: '671 HP', speed: '325 km/h', img: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80' },
+      { id: 14, brand: 'Audi',          model: 'A8 L 60 TFSI',    category: 'sedan',    badge: 'Lyuks',     price: 115000, year: 2025, hp: '453 HP', speed: '250 km/h', img: 'https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=900&q=80' },
+      { id: 15, brand: 'Porsche',       model: 'Cayenne Coupe',   category: 'suv',      badge: 'Sport',     price: 142000, year: 2025, hp: '474 HP', speed: '270 km/h', img: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80' },
+      { id: 16, brand: 'Maserati',      model: 'GranTurismo',     category: 'sport',    badge: 'Italyan',   price: 188000, year: 2024, hp: '550 HP', speed: '300 km/h', img: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80' },
+      { id: 17, brand: 'Lexus',         model: 'LX 600',          category: 'suv',      badge: 'Yapon',     price: 118000, year: 2025, hp: '409 HP', speed: '210 km/h', img: 'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=900&q=80' },
+      { id: 18, brand: 'Jaguar',        model: 'F-Type R',        category: 'sport',    badge: 'Britan',    price: 128000, year: 2024, hp: '575 HP', speed: '300 km/h', img: 'https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    const grid = document.getElementById('carsGrid');
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    // Render cars based on active filter + search term
+    function renderCars() {
+      const filtered = cars.filter(c => {
+        const matchFilter = activeFilter === 'all' || c.category === activeFilter;
+        const term = searchTerm.toLowerCase().trim();
+        const matchSearch = !term || c.brand.toLowerCase().includes(term) || c.model.toLowerCase().includes(term);
+        return matchFilter && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">Hech qanday avtomobil topilmadi. Boshqa filter yoki qidiruv so\'zini sinab ko\'ring.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((c, idx) => `
+        <article class="car-card reveal visible" style="animation: fadeIn 0.5s ease ${idx * 60}ms backwards;">
+          <div class="car-img">
+            <span class="car-badge">${c.badge}</span>
+            <img src="${c.img}" alt="${c.brand} ${c.model}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80';" />
+          </div>
+          <div class="car-body">
+            <h3>${c.brand}</h3>
+            <div class="car-meta">${c.model} · ${c.year}</div>
+            <div class="car-specs">
+              <div class="car-spec"><div class="v">${c.hp}</div><div class="l">Quvvat</div></div>
+              <div class="car-spec"><div class="v">${c.speed}</div><div class="l">Tezlik</div></div>
+              <div class="car-spec"><div class="v">${c.year}</div><div class="l">Yil</div></div>
+            </div>
+            <div class="car-foot">
+              <div class="car-price">$${c.price.toLocaleString()}</div>
+              <button class="car-buy" onclick="purchaseCar(${c.id})">Sotib olish →</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Hook up filter buttons
+    document.getElementById('filterGroup').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderCars();
+    });
+
+    // Hook up search input (live filtering)
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderCars();
+    });
+
+    // Buy action — confirmation alert
+    function purchaseCar(id) {
+      const car = cars.find(c => c.id === id);
+      if (!car) return;
+      const ok = confirm(`${car.brand} ${car.model} sotib olishni tasdiqlaysizmi?\n\nNarx: $${car.price.toLocaleString()}\n\nMenejerimiz tez orada siz bilan bog'lanadi.`);
+      if (ok) {
+        document.querySelector('a[href="#connect"]').click();
+        setTimeout(() => {
+          const interest = document.getElementById('interest');
+          const opt = Array.from(interest.options).find(o => o.value.toLowerCase() === car.category.toLowerCase()) || interest.options[1];
+          if (opt) interest.value = opt.value;
+          document.getElementById('message').value = `Men ${car.brand} ${car.model} ($${car.price.toLocaleString()}) ga qiziqish bildiraman. Iltimos, qo'shimcha ma'lumot bering.`;
+          document.getElementById('name').focus();
+        }, 800);
+      }
+    }
+    window.purchaseCar = purchaseCar;
+
+    renderCars();
+
+    /* =========================================================
+       2. STICKY NAVIGATION + ACTIVE LINK ON SCROLL
+       ========================================================= */
+    const nav = document.getElementById('nav');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    function onScroll() {
+      const y = window.scrollY;
+      // Toggle "scrolled" style on nav
+      nav.classList.toggle('scrolled', y > 60);
+
+      // Update active link based on which section is in view
+      let current = 'home';
+      sections.forEach(s => {
+        const top = s.offsetTop - 120;
+        if (y >= top) current = s.id;
+      });
+      navLinks.forEach(l => {
+        l.classList.toggle('active', l.dataset.section === current);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* =========================================================
+       3. MOBILE MENU TOGGLE
+       ========================================================= */
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinksWrap = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('open');
+      navLinksWrap.classList.toggle('open');
+    });
+    navLinks.forEach(l => l.addEventListener('click', () => {
+      menuToggle.classList.remove('open');
+      navLinksWrap.classList.remove('open');
+    }));
+
+    /* =========================================================
+       4. DARK / LIGHT MODE TOGGLE (persisted in localStorage)
+       ========================================================= */
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('cw-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('cw-theme', next);
+    });
+
+    /* =========================================================
+       5. HERO SLIDER (auto-rotating + dot navigation)
+       ========================================================= */
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    let currentSlide = 0;
+    let slideTimer;
+
+    function goToSlide(i) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = (i + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    function startSlider() {
+      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5500);
+    }
+    function resetSlider() {
+      clearInterval(slideTimer);
+      startSlider();
+    }
+    dots.forEach(d => d.addEventListener('click', () => {
+      goToSlide(parseInt(d.dataset.i));
+      resetSlider();
+    }));
+    startSlider();
+
+    /* =========================================================
+       6. SCROLL REVEAL — IntersectionObserver
+       ========================================================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* =========================================================
+       7. ANIMATED COUNTERS (in hero stats)
+       ========================================================= */
+    const counters = document.querySelectorAll('[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const duration = 1800;
+        const start = performance.now();
+        const animate = (t) => {
+          const progress = Math.min((t - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(animate);
+          else el.textContent = target.toLocaleString() + (target === 98 ? '%' : '+');
+        };
+        requestAnimationFrame(animate);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    /* =========================================================
+       8. CONTACT FORM — REAL-TIME VALIDATION
+       ========================================================= */
+    const form = document.getElementById('contactForm');
+    const fields = {
+      name:     { el: document.getElementById('name'),     wrap: form.querySelector('[data-field="name"]'),     test: v => v.trim().length >= 2 },
+      phone:    { el: document.getElementById('phone'),    wrap: form.querySelector('[data-field="phone"]'),    test: v => /^[+]?[\d\s()-]{9,}$/.test(v.trim()) },
+      email:    { el: document.getElementById('email'),    wrap: form.querySelector('[data-field="email"]'),    test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+      interest: { el: document.getElementById('interest'), wrap: form.querySelector('[data-field="interest"]'), test: v => v.trim().length > 0 },
+      message:  { el: document.getElementById('message'),  wrap: form.querySelector('[data-field="message"]'),  test: v => v.trim().length >= 10 }
+    };
+
+    function validateField(key) {
+      const f = fields[key];
+      const ok = f.test(f.el.value);
+      f.wrap.classList.toggle('invalid', !ok);
+      f.wrap.classList.toggle('valid', ok);
+      return ok;
+    }
+
+    // Real-time validation on input + blur
+    Object.keys(fields).forEach(key => {
+      fields[key].el.addEventListener('blur', () => validateField(key));
+      fields[key].el.addEventListener('input', () => {
+        if (fields[key].wrap.classList.contains('invalid')) validateField(key);
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const allValid = Object.keys(fields).map(validateField).every(Boolean);
+      if (!allValid) {
+        const firstInvalid = form.querySelector('.invalid input, .invalid textarea, .invalid select');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      // Success state
+      const success = document.getElementById('formSuccess');
+      success.classList.add('show');
+      form.reset();
+      Object.keys(fields).forEach(k => {
+        fields[k].wrap.classList.remove('valid', 'invalid');
+      });
+      setTimeout(() => success.classList.remove('show'), 5000);
+    });
+
+    /* =========================================================
+       9. INITIAL ACTIVE STATE
+       ========================================================= */
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+    });
+  </script>
+</body>
+</html>
+
